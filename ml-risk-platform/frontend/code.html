@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Sovereign Ledger - SIDBI Risk Platform</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed": "#d6e3ff",
+                    "on-tertiary": "#ffffff",
+                    "on-primary-fixed": "#001b3c",
+                    "secondary-fixed-dim": "#b9c7df",
+                    "inverse-primary": "#adc7f7",
+                    "surface-variant": "#e0e3e5",
+                    "inverse-surface": "#2d3133",
+                    "on-primary-container": "#86a0cd",
+                    "error": "#ba1a1a",
+                    "secondary-container": "#d5e3fc",
+                    "on-error-container": "#93000a",
+                    "tertiary-fixed-dim": "#f2bc82",
+                    "on-error": "#ffffff",
+                    "surface-container-highest": "#e0e3e5",
+                    "primary-fixed-dim": "#adc7f7",
+                    "secondary": "#515f74",
+                    "primary-container": "#1a365d",
+                    "on-secondary-container": "#57657a",
+                    "secondary-fixed": "#d5e3fc",
+                    "on-secondary": "#ffffff",
+                    "on-background": "#191c1e",
+                    "tertiary-container": "#4f2e00",
+                    "on-secondary-fixed-variant": "#3a485b",
+                    "tertiary": "#321b00",
+                    "background": "#f7f9fb",
+                    "surface-dim": "#d8dadc",
+                    "on-surface": "#191c1e",
+                    "inverse-on-surface": "#eff1f3",
+                    "on-tertiary-container": "#c6955e",
+                    "surface-container-high": "#e6e8ea",
+                    "surface-tint": "#455f88",
+                    "tertiary-fixed": "#ffddba",
+                    "error-container": "#ffdad6",
+                    "on-surface-variant": "#43474e",
+                    "on-secondary-fixed": "#0d1c2e",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-bright": "#f7f9fb",
+                    "primary": "#002045",
+                    "surface-container-low": "#f2f4f6",
+                    "on-primary": "#ffffff",
+                    "on-tertiary-fixed": "#2b1700",
+                    "on-primary-fixed-variant": "#2d476f",
+                    "outline-variant": "#c4c6cf",
+                    "surface-container": "#eceef0",
+                    "on-tertiary-fixed-variant": "#633f0f",
+                    "outline": "#74777f",
+                    "surface": "#f7f9fb"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Inter"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .tonal-depth-recession {
+            background: linear-gradient(180deg, rgba(242, 244, 246, 1) 0%, rgba(236, 238, 240, 1) 100%);
+        }
+        .snap-focus:focus {
+            outline: 2px solid #d6e3ff;
+            outline-offset: 2px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background font-body text-on-background min-h-screen">
+<!-- Sidebar Navigation Shell -->
+<aside class="h-screen w-72 fixed left-0 top-0 bg-slate-100 dark:bg-slate-900 flex flex-col gap-2 p-4 z-40 tonal-depth-recession">
+<div class="px-4 py-8">
+<span class="text-xl font-black text-[#1a365d] dark:text-blue-500 tracking-tighter">THE SOVEREIGN LEDGER</span>
+<p class="text-[10px] uppercase tracking-[0.2em] font-bold mt-1 text-slate-500">Risk Management Unit</p>
+</div>
+<nav class="flex flex-col gap-1 mt-4">
+<a class="flex items-center gap-3 px-4 py-3 bg-white dark:bg-slate-800 text-[#1a365d] dark:text-white rounded-md shadow-sm font-bold scale-95 duration-200 group" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="dashboard">dashboard</span>
+<span class="font-['Inter'] body-md font-medium tracking-wide uppercase">Portfolio Overview</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-white/40 dark:hover:bg-slate-800/40 transition-all rounded-md duration-200" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="analytics">analytics</span>
+<span class="font-['Inter'] body-md font-medium tracking-wide uppercase">Explainability</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-white/40 dark:hover:bg-slate-800/40 transition-all rounded-md duration-200" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="security">security</span>
+<span class="font-['Inter'] body-md font-medium tracking-wide uppercase">Health Metrics</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-white/40 dark:hover:bg-slate-800/40 transition-all rounded-md duration-200" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="fact_check">fact_check</span>
+<span class="font-['Inter'] body-md font-medium tracking-wide uppercase">Credit Scoring</span>
+</a>
+</nav>
+<div class="mt-auto p-4 bg-surface-container-low rounded-xl">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-white font-bold text-xs">SL</div>
+<div>
+<p class="text-xs font-bold text-primary">Institution Admin</p>
+<p class="text-[10px] text-on-surface-variant">SIDBI HQ - Mumbai</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-72 min-h-screen">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center w-full px-8 h-16 sticky top-0 z-50 bg-slate-50 dark:bg-slate-950 shadow-[0_16px_48px_0_rgba(0,0,0,0.04)]">
+<div class="flex items-center gap-4">
+<h1 class="font-['Inter'] tracking-tight headline-lg font-bold text-[#1a365d] dark:text-blue-400">Executive Dashboard</h1>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-slate-400" data-icon="search">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-md text-sm focus:ring-2 focus:ring-primary-fixed-dim w-64 transition-all" placeholder="Search portfolios..." type="text"/>
+</div>
+<button class="w-10 h-10 flex items-center justify-center text-slate-500 hover:bg-slate-200/50 dark:hover:bg-white/5 transition-all rounded-full">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center text-slate-500 hover:bg-slate-200/50 dark:hover:bg-white/5 transition-all rounded-full">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</header>
+<div class="p-8 max-w-7xl mx-auto space-y-8">
+<!-- Summary Metric Cards (Bento Style) -->
+<section class="grid grid-cols-12 gap-6">
+<div class="col-span-12 md:col-span-4 bg-surface-container-lowest p-6 rounded-xl shadow-[0_16px_48px_0_rgba(0,0,0,0.02)] relative overflow-hidden group">
+<div class="absolute top-0 left-0 w-1 h-full bg-error"></div>
+<p class="text-[11px] font-bold text-slate-500 uppercase tracking-widest mb-1">NPA Rate</p>
+<div class="flex items-end gap-2">
+<span class="text-4xl font-extrabold tracking-tighter text-primary">2.4%</span>
+<span class="text-error font-bold text-xs mb-1 flex items-center">
+<span class="material-symbols-outlined text-sm" data-icon="trending_up">trending_up</span>
+                            +0.2%
+                        </span>
+</div>
+<p class="text-xs text-on-surface-variant mt-2 font-medium">Critical Threshold: 3.5%</p>
+</div>
+<div class="col-span-12 md:col-span-4 bg-surface-container-lowest p-6 rounded-xl shadow-[0_16px_48px_0_rgba(0,0,0,0.02)] relative overflow-hidden group">
+<div class="absolute top-0 left-0 w-1 h-full bg-on-tertiary-container"></div>
+<p class="text-[11px] font-bold text-slate-500 uppercase tracking-widest mb-1">Avg Probability of Default</p>
+<div class="flex items-end gap-2">
+<span class="text-4xl font-extrabold tracking-tighter text-primary">4.8%</span>
+<span class="text-on-tertiary-container font-bold text-xs mb-1 flex items-center">
+<span class="material-symbols-outlined text-sm" data-icon="trending_flat">trending_flat</span>
+                            Stable
+                        </span>
+</div>
+<p class="text-xs text-on-surface-variant mt-2 font-medium">Portfolio Mean PD Score</p>
+</div>
+<div class="col-span-12 md:col-span-4 bg-surface-container-lowest p-6 rounded-xl shadow-[0_16px_48px_0_rgba(0,0,0,0.02)] relative overflow-hidden group">
+<div class="absolute top-0 left-0 w-1 h-full bg-primary-container"></div>
+<p class="text-[11px] font-bold text-slate-500 uppercase tracking-widest mb-1">Total Sanctioned</p>
+<div class="flex items-end gap-2">
+<span class="text-4xl font-extrabold tracking-tighter text-primary">₹450Cr</span>
+</div>
+<p class="text-xs text-on-surface-variant mt-2 font-medium">Active Exposure Window</p>
+</div>
+</section>
+<!-- Main Ledger View -->
+<section class="space-y-6">
+<div class="flex justify-between items-end">
+<div>
+<h2 class="text-2xl font-bold tracking-tight text-primary">Active MSME Loan Portfolio</h2>
+<p class="text-sm text-on-surface-variant mt-1">Live risk assessment of top institutional borrowers</p>
+</div>
+<div class="flex gap-2">
+<button class="px-4 py-2 bg-surface-container-low text-on-surface-variant text-xs font-bold uppercase tracking-wider rounded-md hover:bg-surface-container-high transition-colors">
+                            Export Ledger
+                        </button>
+<button class="px-4 py-2 bg-primary text-white text-xs font-bold uppercase tracking-wider rounded-md shadow-lg shadow-primary/20 hover:bg-primary-container transition-colors">
+                            Add New Application
+                        </button>
+</div>
+</div>
+<!-- High-Density Table Component -->
+<div class="bg-surface-container-lowest rounded-xl shadow-[0_16px_48px_0_rgba(0,0,0,0.02)] overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-highest">
+<tr>
+<th class="px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Customer Identity</th>
+<th class="px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Segment</th>
+<th class="px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-on-surface-variant text-center">PD Score</th>
+<th class="px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-on-surface-variant text-center">Risk Level</th>
+<th class="px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-on-surface-variant text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-low">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-slate-100 flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-400 text-lg" data-icon="factory">factory</span>
+</div>
+<div>
+<p class="text-sm font-bold text-primary">Vertex Agro Solutions</p>
+<p class="text-[10px] text-slate-500 uppercase tracking-tighter">ID: MSME-9021</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-secondary-container text-on-secondary-fixed-variant text-[10px] font-bold rounded uppercase tracking-tighter">High Growth</span>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="text-sm font-medium font-mono text-primary">0.04</span>
+</td>
+<td class="px-6 py-4 text-center">
+<div class="flex items-center justify-center gap-1.5">
+<div class="w-2 h-2 rounded-full bg-green-500"></div>
+<span class="text-[11px] font-bold text-green-700 uppercase tracking-tighter">Low Risk</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 hover:bg-primary-fixed rounded-md transition-colors text-primary opacity-0 group-hover:opacity-100">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="bg-surface-container-low/20 hover:bg-surface-container-low/50 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-slate-100 flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-400 text-lg" data-icon="precision_manufacturing">precision_manufacturing</span>
+</div>
+<div>
+<p class="text-sm font-bold text-primary">Delta Precision Engg</p>
+<p class="text-[10px] text-slate-500 uppercase tracking-tighter">ID: MSME-4452</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-slate-200 text-slate-600 text-[10px] font-bold rounded uppercase tracking-tighter">Manufacturing</span>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="text-sm font-medium font-mono text-primary">0.12</span>
+</td>
+<td class="px-6 py-4 text-center">
+<div class="flex items-center justify-center gap-1.5">
+<div class="w-2 h-2 rounded-full bg-tertiary-fixed-dim"></div>
+<span class="text-[11px] font-bold text-on-tertiary-container uppercase tracking-tighter">Medium Risk</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 hover:bg-primary-fixed rounded-md transition-colors text-primary opacity-0 group-hover:opacity-100">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-slate-100 flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-400 text-lg" data-icon="shutter_speed">shutter_speed</span>
+</div>
+<div>
+<p class="text-sm font-bold text-primary">Blue Horizon Logistics</p>
+<p class="text-[10px] text-slate-500 uppercase tracking-tighter">ID: MSME-1092</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-secondary-container text-on-secondary-fixed-variant text-[10px] font-bold rounded uppercase tracking-tighter">High Growth</span>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="text-sm font-medium font-mono text-primary">0.28</span>
+</td>
+<td class="px-6 py-4 text-center">
+<div class="flex items-center justify-center gap-1.5">
+<div class="w-2 h-2 rounded-full bg-error"></div>
+<span class="text-[11px] font-bold text-error uppercase tracking-tighter">High Risk</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 hover:bg-primary-fixed rounded-md transition-colors text-primary opacity-0 group-hover:opacity-100">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="bg-surface-container-low/20 hover:bg-surface-container-low/50 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-slate-100 flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-400 text-lg" data-icon="bolt">bolt</span>
+</div>
+<div>
+<p class="text-sm font-bold text-primary">Quantum Power Systems</p>
+<p class="text-[10px] text-slate-500 uppercase tracking-tighter">ID: MSME-3881</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-slate-200 text-slate-600 text-[10px] font-bold rounded uppercase tracking-tighter">Infrastructure</span>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="text-sm font-medium font-mono text-primary">0.02</span>
+</td>
+<td class="px-6 py-4 text-center">
+<div class="flex items-center justify-center gap-1.5">
+<div class="w-2 h-2 rounded-full bg-green-500"></div>
+<span class="text-[11px] font-bold text-green-700 uppercase tracking-tighter">Low Risk</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 hover:bg-primary-fixed rounded-md transition-colors text-primary opacity-0 group-hover:opacity-100">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="p-4 bg-surface-container-low flex items-center justify-between">
+<p class="text-[10px] text-slate-500 font-bold uppercase tracking-widest">Showing 4 of 218 accounts</p>
+<div class="flex gap-2">
+<button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant/30 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded bg-primary text-white text-xs font-bold">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant/30 text-slate-600 hover:text-primary transition-colors text-xs font-bold">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant/30 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Secondary Insight Grid -->
+<section class="grid grid-cols-12 gap-8">
+<div class="col-span-12 lg:col-span-8 space-y-4">
+<h3 class="text-xs font-black uppercase tracking-[0.2em] text-slate-400">Risk Distribution by Sector</h3>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-[0_16px_48px_0_rgba(0,0,0,0.02)] h-64 flex flex-col justify-between">
+<div class="flex items-end gap-4 h-full pt-4">
+<div class="flex-1 flex flex-col items-center gap-2 h-full justify-end">
+<div class="w-full bg-primary-container/20 rounded-t-sm h-[40%]"></div>
+<span class="text-[9px] font-bold text-slate-500 uppercase">Textiles</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2 h-full justify-end">
+<div class="w-full bg-primary-container rounded-t-sm h-[85%]"></div>
+<span class="text-[9px] font-bold text-slate-500 uppercase">IT Services</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2 h-full justify-end">
+<div class="w-full bg-primary-container/60 rounded-t-sm h-[65%]"></div>
+<span class="text-[9px] font-bold text-slate-500 uppercase">Pharma</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2 h-full justify-end">
+<div class="w-full bg-primary-container/30 rounded-t-sm h-[25%]"></div>
+<span class="text-[9px] font-bold text-slate-500 uppercase">Retail</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2 h-full justify-end">
+<div class="w-full bg-primary-container/80 rounded-t-sm h-[75%]"></div>
+<span class="text-[9px] font-bold text-slate-500 uppercase">Logistics</span>
+</div>
+</div>
+</div>
+</div>
+<div class="col-span-12 lg:col-span-4 space-y-4">
+<h3 class="text-xs font-black uppercase tracking-[0.2em] text-slate-400">System Integrity</h3>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-[0_16px_48px_0_rgba(0,0,0,0.02)] h-64 relative overflow-hidden flex flex-col">
+<div class="mb-4">
+<div class="flex justify-between items-center mb-1">
+<span class="text-[10px] font-bold uppercase text-slate-500">Model Accuracy</span>
+<span class="text-[10px] font-mono font-bold text-primary">98.2%</span>
+</div>
+<div class="w-full h-1 bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-primary-container w-[98%]"></div>
+</div>
+</div>
+<div class="mb-4">
+<div class="flex justify-between items-center mb-1">
+<span class="text-[10px] font-bold uppercase text-slate-500">Data Recency</span>
+<span class="text-[10px] font-mono font-bold text-primary">Live</span>
+</div>
+<div class="w-full h-1 bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-green-500 w-full"></div>
+</div>
+</div>
+<div class="mt-auto p-3 bg-primary-fixed/30 rounded flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-lg" data-icon="info">info</span>
+<p class="text-[10px] leading-relaxed text-on-primary-fixed-variant">Last model recalculation completed at 04:00 AM IST. All risk vectors are current.</p>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Floating Action for Risk Alert (Contextual) -->
+<div class="fixed bottom-8 right-8 z-50">
+<button class="h-14 px-6 bg-error text-white rounded-full shadow-[0_16px_48px_0_rgba(186,26,26,0.3)] flex items-center gap-3 hover:scale-105 transition-transform">
+<span class="material-symbols-outlined" data-icon="warning" data-weight="fill" style="font-variation-settings: 'FILL' 1;">warning</span>
+<span class="text-xs font-black uppercase tracking-widest">3 High Risk Alerts</span>
+</button>
+</div>
+</body></html>
